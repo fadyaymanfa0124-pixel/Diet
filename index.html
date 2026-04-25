@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101418" />
+    <title>مدرب الدايت الذكي</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Fat Loss • 45 يوم • صيام 16/8</p>
+          <h1>مدربك اليومي لخسارة الوزن بسرعة وبنظام</h1>
+          <p class="hero-copy">تابع أكلك، خطواتك، المياه، النوم، والالتزام اليومي من مكان واحد.</p>
+        </div>
+        <div class="day-pill">
+          <span>اليوم</span>
+          <strong id="planDay">1</strong>
+          <small>من 45</small>
+        </div>
+      </section>
+
+      <section class="metrics-grid" aria-label="العداد اليومي">
+        <article class="metric-card">
+          <span>السعرات المستهلكة</span>
+          <strong id="consumedCalories">0</strong>
+          <small>كالوري</small>
+        </article>
+        <article class="metric-card highlight">
+          <span>المتبقي بعد الحركة</span>
+          <strong id="remainingCalories">1400</strong>
+          <small>من هدف 1400</small>
+        </article>
+        <article class="metric-card">
+          <span>سعرات الخطوات</span>
+          <strong id="burnedCalories">0</strong>
+          <small id="stepStatus">أدخل خطواتك</small>
+        </article>
+      </section>
+
+      <section class="layout">
+        <div class="stack">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>إدخال الأكل</h2>
+                <p>اكتب مثال: 200 جرام فراخ، 100g rice + 150g chicken</p>
+              </div>
+              <button class="icon-button" id="clearFood" type="button" title="مسح وجبات اليوم">↺</button>
+            </div>
+            <form id="foodForm" class="input-row">
+              <input id="foodInput" autocomplete="off" placeholder="مثال: 150 جم تونة + خيار" required />
+              <button type="submit">إضافة</button>
+            </form>
+            <div id="parseResult" class="notice muted">سيتم تحليل الكمية والسعرات تلقائيًا.</div>
+            <div class="meal-tabs" role="tablist" aria-label="قائمة الوجبات">
+              <button class="tab-button active" type="button" data-section="breakfast">فطار</button>
+              <button class="tab-button" type="button" data-section="lunch">غدا</button>
+              <button class="tab-button" type="button" data-section="snacks">سناك</button>
+            </div>
+            <div class="quick-meal-tools">
+              <span id="quickMealHint">اختيارات فطار جاهزة</span>
+              <button class="small-button" id="refreshQuickMeals" type="button">ريفريش الاختيارات</button>
+            </div>
+            <div id="quickMeals" class="quick-meals" aria-live="polite"></div>
+            <div id="foodLog" class="log-list" aria-live="polite"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>بوظت الدايت؟</h2>
+                <p>اكتب كل اللي اتاكل والتطبيق يحسب ويقترح تعويض ذكي.</p>
+              </div>
+            </div>
+            <form id="rescueForm" class="input-row">
+              <input id="rescueInput" autocomplete="off" placeholder="مثال: 2 slices pizza + cola" required />
+              <button type="submit">احسب</button>
+            </form>
+            <div id="rescueAdvice" class="notice">كل حاجة تتحسب، والرجوع للخطة يبدأ من الوجبة الجاية.</div>
+          </article>
+        </div>
+
+        <aside class="stack">
+          <article class="panel">
+            <h2>المتابعة اليومية</h2>
+            <div class="check-grid">
+              <label>
+                <span>ملتزم بالدايت؟</span>
+                <select id="commitment">
+                  <option value="yes">نعم</option>
+                  <option value="partial">جزئيًا</option>
+                  <option value="no">لا</option>
+                </select>
+              </label>
+              <label>
+                <span>عدد الخطوات</span>
+                <input id="stepsInput" type="number" min="0" inputmode="numeric" placeholder="5000" />
+              </label>
+              <label>
+                <span>المياه باللتر</span>
+                <input id="waterInput" type="number" min="0" step="0.25" placeholder="3" />
+              </label>
+              <label>
+                <span>ساعات النوم</span>
+                <input id="sleepInput" type="number" min="0" step="0.5" placeholder="7" />
+              </label>
+              <label>
+                <span>الوزن</span>
+                <input id="weightInput" type="number" min="0" step="0.1" placeholder="kg" />
+              </label>
+              <label class="wide-field">
+                <span>الي حصل في اليوم</span>
+                <textarea id="dayNoteInput" rows="4" placeholder="مثال: التزمت بالصيام، أكلت غدا متأخر، مشيت بعد العشا..."></textarea>
+              </label>
+            </div>
+            <button id="saveDaily" class="full-button" type="button">حفظ متابعة اليوم</button>
+            <div id="dailyCoach" class="coach-box"></div>
+          </article>
+
+          <article class="panel plan-card">
+            <h2>قواعد الخطة</h2>
+            <ul>
+              <li>2 إلى 3 وجبات يوميًا، بدون نقرشة عشوائية.</li>
+              <li>صيام 16 ساعة وأكل خلال 8 ساعات.</li>
+              <li>بروتين وخضار، وكارب قليل جدًا أول أسبوعين.</li>
+              <li>ممنوع: سكر، مشروبات غازية، مقليات، أكل من بره.</li>
+              <li>مسموح: مياه 3 لتر، قهوة سادة، شاي بدون سكر، خضار.</li>
+            </ul>
+          </article>
+        </aside>
+      </section>
+
+      <section class="layout">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>خطة أكل مقترحة</h2>
+              <p>اختيار يوم كامل مناسب لهدف السعرات، وتقدر تضيف أي وجبة بضغطة.</p>
+            </div>
+            <button id="refreshMeals" class="icon-button" type="button" title="اقتراح جديد">⟳</button>
+          </div>
+          <div id="mealSuggestions" class="suggestions"></div>
+          <div class="food-search">
+            <label>
+              <span>بحث سريع في السعرات</span>
+              <input id="foodSearchInput" autocomplete="off" placeholder="اكتب: فراخ، رز، تونة..." />
+            </label>
+            <small id="foodSearchHint" class="search-hint">كل القيم المعروضة لكل 100 جم.</small>
+            <div id="foodSearchResults" class="search-results"></div>
+          </div>
+        </article>
+
+        <article class="panel progress-panel">
+          <div class="panel-head">
+            <div>
+              <h2>تقدم اليوم</h2>
+              <p id="todayProgressDate">اليوم</p>
+              <small class="progress-note">حسب الأكل والخطوات المسجلة.</small>
+            </div>
+            <span id="todayScore" class="score-pill">0%</span>
+          </div>
+          <div id="todayStats" class="weekly-stats"></div>
+          <div class="week-meter" aria-label="مؤشر تقدم اليوم">
+            <span id="todayMeterFill"></span>
+          </div>
+        </article>
+
+        <article class="panel progress-panel">
+          <div class="panel-head">
+            <div>
+              <h2>التقدم الأسبوعي</h2>
+              <p id="weekRange">آخر 7 أيام</p>
+              <small class="progress-note">تقديري حسب أكلك وخطواتك.</small>
+            </div>
+            <span id="weeklyScore" class="score-pill">0%</span>
+          </div>
+          <div id="weeklyStats" class="weekly-stats"></div>
+          <div class="week-meter" aria-label="مؤشر التقدم الأسبوعي">
+            <span id="weekMeterFill"></span>
+          </div>
+          <div id="weekList" class="week-list"></div>
+        </article>
+      </section>
+
+      <section class="final-boost" aria-label="تحفيز نهاية اليوم">
+        <div>
+          <p class="eyebrow">مفاجأة آخر اليوم</p>
+          <h2 id="boostTitle">لسه في إيدك تكسب اليوم</h2>
+          <p id="boostMessage">سجل أكلك وخطواتك، وأنا هديك دفعة مناسبة لحالة يومك.</p>
+        </div>
+        <button id="boostButton" type="button">حفزني دلوقتي</button>
+      </section>
+    </main>
+  </body>
+</html>
